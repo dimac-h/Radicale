@@ -3162,11 +3162,12 @@ unless <code>allow_private_targets</code> is on. The check is repeated
 when a message is sent, and the connection is refused when it reaches a
 non-public address.</p>
 <p>A change made through <code>PUT</code>, <code>DELETE</code>,
-<code>PROPPATCH</code>, <code>MKCOL</code>, <code>MKCALENDAR</code> or
-<code>MOVE</code> queues a message, for the triggers a registration
-asked for only. A <code>PROPPATCH</code> of a share overlay changes no
-collection and sends nothing. Content updates are always depth 1: a
-request for depth 0 is registered as 1.</p>
+<code>PROPPATCH</code>, <code>MKCOL</code>, <code>MKCALENDAR</code>,
+<code>MOVE</code> or a <code>POST</code> to the schedule outbox queues a
+message, for the triggers a registration asked for only. A
+<code>PROPPATCH</code> of a share overlay changes no collection and
+sends nothing. Content updates are always depth 1: a request for depth 0
+is registered as 1.</p>
 <p>A request header <code>Push-Dont-Notify</code> leaves registrations
 out of the message for that request. <code>*</code> alone leaves all
 out. A list of registration URLs leaves out those of the user's own
