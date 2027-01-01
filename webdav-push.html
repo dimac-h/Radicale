@@ -2216,6 +2216,27 @@ with clients in multi-instance setup</p>
 option <code>radicale --verify-storage</code></li>
 </ul>
 </section>
+<section class="level5" id="cache_sync_token">
+<h5>cache_sync_token <a class="headerlink" href="#cache_sync_token">&para;</a></h5>
+<p><em>(&gt;= 3.9.5)</em></p>
+<p>Remember the sync token of a collection instead of deriving it on
+every request (improves speed)</p>
+<p>Deriving it walks every item of the collection, with a file operation
+or two per item, and a client asks for the token on every page load - a
+webmail that lists the calendars of an account asks four times at
+once.</p>
+<p>Default: <code>False</code></p>
+<p>Notes:</p>
+<ul>
+<li>turn it on only after checking the mtime precision of the used
+filesystem</li>
+<li>the remembered token is dropped by every write</li>
+<li>a change made behind Radicale's back is noticed through the
+modification time of the collection folder, so the cache is only used
+when that time is kept apart finely enough; this is measured at startup,
+and the cache is turned off when it is not</li>
+</ul>
+</section>
 <section class="level5" id="filesystem_fsync">
 <h5>filesystem_fsync <a class="headerlink" href="#filesystem_fsync">&para;</a></h5>
 <p>Sync file system after each write</p>
@@ -3225,6 +3246,12 @@ day.</p>
 <code>py_vapid</code> modules are found. <code>true</code> does the
 same, but logs an error if they are missing. <code>false</code> turns
 push off.</p>
+<p>Creating and rotating the VAPID key need hard links in
+<code>[storage] filesystem_folder</code>, which VFAT and exFAT do not
+support. Without them and without an existing key, push stays off and an
+error is logged at startup; set <code>enabled</code> to
+<code>false</code> to avoid the error. With an existing key push runs,
+but <code>--push-rotate-key</code> fails and changes nothing.</p>
 <p>Default: auto</p>
 </section>
 <section class="level5" id="max_lifetime">
@@ -3378,17 +3405,6 @@ Sharing</a>.</p>
 <li><code>files</code></li>
 </ul>
 <p>Default: <code>none</code> (implicit disabling the feature)</p>
-</section>
-<section class="level5" id="api_input_support">
-<h5>api_input_support <a class="headerlink" href="#api_input_support">&para;</a></h5>
-<p><em>(&gt;= 3.9.5)</em></p>
-<p>Sharing API input support</p>
-<p>One of:</p>
-<ul>
-<li><code>json</code></li>
-<li><code>json+form</code> (may be subject for CSRF)</li>
-</ul>
-<p>Default: <code>json</code></p>
 </section>
 <section class="level5" id="database_path">
 <h5>database_path <a class="headerlink" href="#database_path">&para;</a></h5>
